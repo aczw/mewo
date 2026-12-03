@@ -17,7 +17,6 @@ import { lintKeymap } from "@codemirror/lint";
 import { highlightSelectionMatches, searchKeymap } from "@codemirror/search";
 import { EditorState, type Extension } from "@codemirror/state";
 import {
-  crosshairCursor,
   drawSelection,
   dropCursor,
   EditorView,
@@ -68,8 +67,6 @@ const createExtensions = (cb: Callbacks): Extension[] => [
   closeBrackets(),
   // Load the autocompletion system
   autocompletion(),
-  // Change the cursor to a crosshair when hold
-  crosshairCursor(),
   // Style the current line specially
   highlightActiveLine(),
   // Style the gutter for current line specially
@@ -93,21 +90,37 @@ const createExtensions = (cb: Callbacks): Extension[] => [
     ...lintKeymap,
   ]),
 
+  // Used to disable active line background when something is selected
+  EditorView.editorAttributes.compute(["selection"], (state) =>
+    state.selection.ranges.some((range) => !range.empty)
+      ? { class: "cm-mewo-hasSelection" }
+      : { class: "" },
+  ),
+
   EditorView.updateListener.of((update) => {
     if (update.docChanged) cb.onDocChanged(update.state.doc.toString());
     if (update.docChanged || update.selectionSet) cb.onSelectionChanged(update.state);
   }),
 
   EditorView.theme({
-    "&": { height: "100%" },
+    "&": { height: "100%", backgroundColor: "var(--color-editor-bg)" },
     "&.cm-focused": { outline: "none" },
     ".cm-scroller": { overflow: "auto", fontFamily: "var(--font-code)", fontSize: "0.90rem" },
     ".cm-gutters": {
-      backgroundColor: "var(--color-base)",
-      color: "var(--color-fg-subtle)",
+      backgroundColor: "var(--color-editor-bg)",
+      color: "var(--color-editor-line-number)",
       border: "none",
     },
-    ".cm-content": { backgroundColor: "var(--color-surface)" },
+    ".cm-line.cm-activeLine": { backgroundColor: "var(--color-editor-line-active)" },
+    "&.cm-mewo-hasSelection .cm-activeLine": { backgroundColor: "transparent" },
+    ".cm-gutterElement.cm-activeLineGutter": { backgroundColor: "var(--color-editor-line-active)" },
+    ".cm-matchingBracket, &.cm-focused .cm-matchingBracket, .cm-selectionMatch": {
+      backgroundColor: "var(--color-editor-match)",
+    },
+    "&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection":
+      {
+        background: "var(--color-editor-selection)",
+      },
   }),
 ];
 

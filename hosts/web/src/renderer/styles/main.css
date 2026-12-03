@@ -10,10 +10,17 @@
   --color-fg-normal: #434343;
   --color-fg-subtle: #737373;
   --color-border: #D5D5D5;
+
   --color-accent-dark: #3F3C55;
   --color-accent-base: #464261;
   --color-accent-light: #76719E;
   --color-accent-highlight: #8C86B8;
+
+  --color-editor-bg: #FAF4ED;
+  --color-editor-line-number: #9893A5;
+  --color-editor-line-active: #F2E9E1;
+  --color-editor-match: #DFDAD9;
+  --color-editor-selection: #DFDAD9;
 
   --font-*: initial;
   --font-ui: "IBM Plex Sans", system-ui, sans-serif;
