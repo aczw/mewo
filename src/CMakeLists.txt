@@ -28,6 +28,10 @@ add_library(mewo STATIC
   impl/common/string.cpp
   impl/common/string.hpp
 
+  impl/project/format.hpp
+  impl/project/serializer.cpp
+  impl/project/serializer.hpp
+
   impl/runtime/compile_request.hpp
 
   impl/session/pass_state.cpp

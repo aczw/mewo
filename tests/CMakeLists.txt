@@ -1,4 +1,5 @@
 add_executable(mewo_tests
+  project_serializer_tests.cpp
   project_tests.cpp
   shader_assembler_tests.cpp
   shader_uniform_data_tests.cpp
