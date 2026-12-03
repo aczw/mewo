@@ -99,6 +99,7 @@ const createExtensions = (cb: Callbacks): Extension[] => [
     "&": { height: "100%", backgroundColor: "var(--color-editor-bg)" },
     "&.cm-focused": { outline: "none" },
     ".cm-scroller": { overflow: "auto", fontFamily: "var(--font-code)", fontSize: "0.90rem" },
+    ".cm-content": { cursor: "text" },
     ".cm-content, .cm-lineNumbers, .cm-foldGutter": { lineHeight: "1.4", fontSize: "inherit" },
     ".cm-gutters": {
       backgroundColor: "var(--color-editor-bg)",
@@ -243,6 +244,7 @@ const Editor = () => {
           disabled={tab === null}
           panelRef={toolbarPanelRef}
           groupResizeBehavior="preserve-pixel-size"
+          style={{ overflow: "hidden" }}
         >
           <Toolbar tab={tab} onTabChange={setTab} contentRef={toolbarContentRef} />
         </Panel>
