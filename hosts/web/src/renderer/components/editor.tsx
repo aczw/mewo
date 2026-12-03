@@ -5,14 +5,7 @@ import {
   completionKeymap,
 } from "@codemirror/autocomplete";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
-import {
-  bracketMatching,
-  defaultHighlightStyle,
-  foldGutter,
-  foldKeymap,
-  indentOnInput,
-  syntaxHighlighting,
-} from "@codemirror/language";
+import { bracketMatching, foldGutter, foldKeymap, indentOnInput } from "@codemirror/language";
 import { lintKeymap } from "@codemirror/lint";
 import { highlightSelectionMatches, searchKeymap } from "@codemirror/search";
 import { EditorState, type Extension } from "@codemirror/state";
@@ -26,6 +19,8 @@ import {
   keymap,
   lineNumbers,
 } from "@codemirror/view";
+import { rosePineDawn } from "@fsegurai/codemirror-theme-bundle";
+import { wgsl } from "@iizukak/codemirror-lang-wgsl";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Group, Panel, usePanelRef } from "react-resizable-panels";
 
@@ -59,8 +54,6 @@ const createExtensions = (cb: Callbacks): Extension[] => [
   EditorState.allowMultipleSelections.of(true),
   // Re-indent lines when typing specific input
   indentOnInput(),
-  // Highlight syntax with a default style
-  syntaxHighlighting(defaultHighlightStyle),
   // Highlight matching brackets near cursor
   bracketMatching(),
   // Automatically close brackets
@@ -106,22 +99,32 @@ const createExtensions = (cb: Callbacks): Extension[] => [
     "&": { height: "100%", backgroundColor: "var(--color-editor-bg)" },
     "&.cm-focused": { outline: "none" },
     ".cm-scroller": { overflow: "auto", fontFamily: "var(--font-code)", fontSize: "0.90rem" },
+    ".cm-content, .cm-lineNumbers, .cm-foldGutter": { lineHeight: "1.4", fontSize: "inherit" },
     ".cm-gutters": {
       backgroundColor: "var(--color-editor-bg)",
       color: "var(--color-editor-line-number)",
       border: "none",
+      paddingRight: "0",
     },
     ".cm-line.cm-activeLine": { backgroundColor: "var(--color-editor-line-active)" },
     "&.cm-mewo-hasSelection .cm-activeLine": { backgroundColor: "transparent" },
-    ".cm-gutterElement.cm-activeLineGutter": { backgroundColor: "var(--color-editor-line-active)" },
+    ".cm-gutterElement.cm-activeLineGutter": {
+      backgroundColor: "var(--color-editor-line-active)",
+    },
     ".cm-matchingBracket, &.cm-focused .cm-matchingBracket, .cm-selectionMatch": {
       backgroundColor: "var(--color-editor-match)",
+      outline: "none",
     },
     "&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection":
       {
         background: "var(--color-editor-selection)",
       },
+    ".cm-foldGutter .cm-gutterElement": { cursor: "default" },
+    ".cm-foldGutter .cm-gutterElement:has(> span)": { cursor: "pointer" },
   }),
+
+  wgsl(),
+  rosePineDawn,
 ];
 
 const Editor = () => {
