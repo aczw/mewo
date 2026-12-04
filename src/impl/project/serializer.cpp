@@ -29,12 +29,8 @@ std::string manifest_bytes(const Project& project) {
 std::vector<ProjectFile> serialize(const Project& project) {
   std::vector<ProjectFile> files;
 
-  for (const Pass& pass : project.passes()) {
-    files.push_back({
-      .path = std::string(kPassesDir) + "/" + pass.name() + std::string(kPassExtension),
-      .bytes = pass.source(),
-    });
-  }
+  for (const Pass& pass : project.passes())
+    files.push_back({.path = pass_path(pass.name()), .bytes = pass.source()});
 
   files.push_back({.path = std::string(kCommonFileName), .bytes = project.common_source()});
   files.push_back({

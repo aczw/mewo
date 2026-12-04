@@ -54,7 +54,7 @@ std::optional<NameError> Project::check_pass_name(
 }
 
 bool Project::is_name_taken(std::string_view name, std::optional<Pass::Id> except) const {
-  return std::ranges::any_of(passes_, [&](const Pass& pass) {
+  return std::ranges::any_of(passes_, [&name, &except](const Pass& pass) {
     return pass.id() != except && equals_ignore_case(pass.name(), name);
   });
 }

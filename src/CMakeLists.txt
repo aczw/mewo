@@ -28,7 +28,10 @@ add_library(mewo STATIC
   impl/common/string.cpp
   impl/common/string.hpp
 
+  impl/project/format.cpp
   impl/project/format.hpp
+  impl/project/loader.cpp
+  impl/project/loader.hpp
   impl/project/serializer.cpp
   impl/project/serializer.hpp
 
